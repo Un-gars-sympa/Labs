@@ -29,15 +29,15 @@ L’objectif n’est pas de produire un lab parfait du premier coup, mais de doc
 
 ![](images/image-2a991f0118789d12.png)
 
-Figure. Organisation du SIEM : SRV-SOC (serveur Splunk) qui récupère les logs venant de Windows (victime) qui est attaqué par Kali
+*Figure. Organisation du SIEM : SRV-SOC (serveur Splunk) qui récupère les logs venant de Windows (victime) qui est attaqué par Kali*
 
 ![Gestionnaire de réseau NAT VirtualBox](images/image-e51636ea3936a742.png)
 
-Figure. Gestionnaire de réseau NAT VirtualBox — SOC-Lab, 10.10.10.0/24, DHCP désactivé
+*Figure. Gestionnaire de réseau NAT VirtualBox — SOC-Lab, 10.10.10.0/24, DHCP désactivé*
 
 ![Liste des VM dans VirtualBox](images/image-3694327df3953682.png)
 
-Figure. Liste des VM dans VirtualBox avec leurs ressources
+*Figure. Liste des VM dans VirtualBox avec leurs ressources*
 
 ### Choix de design
 
@@ -64,15 +64,15 @@ Figure. Liste des VM dans VirtualBox avec leurs ressources
 
 ![Page de téléchargement Splunk](images/image-cfccc53d3ee52f32.png)
 
-Figure. Page de téléchargement Splunk — version 10.6.2.5, paquet .deb
+*Figure. Page de téléchargement Splunk — version 10.6.2.5, paquet .deb*
 
 ![Transfert scp et installation dpkg](images/image-66f90c717e01bf6e.png)
 
-Figure. Transfert scp réussi puis installation du paquet avec dpkg -i sur SRV-SOC
+*Figure. Transfert scp réussi puis installation du paquet avec dpkg -i sur SRV-SOC*
 
 ![Interface web Splunk](images/image-62c16cb3df10327d.png)
 
-Figure. Interface web Splunk et ajout de l’adresse de SRV-SOC dans /etc/hosts — écran de connexion et tableau de bord
+*Figure. Interface web Splunk et ajout de l’adresse de SRV-SOC dans /etc/hosts — écran de connexion et tableau de bord*
 
 ### Problèmes rencontrés et résolus
 
@@ -97,7 +97,7 @@ Installé sur la VM Windows, configuré pour envoyer vers `10.10.10.10:9997` (Re
 
 ![Installation du Universal Forwarder](images/image-ec9d80487a4e7ac9.png)
 
-Figure. Écran d'installation du Universal Forwarder — Receiving Indexer 10.10.10.10:9997
+*Figure. Écran d'installation du Universal Forwarder — Receiving Indexer 10.10.10.10:9997*
 
 **Sources collectées** (`inputs.conf`) :
 
@@ -125,11 +125,11 @@ Installé avec la configuration de référence **SwiftOnSecurity** (`sysmonconfi
 
 ![Installation de Sysmon réussie](images/image-0edeee655919f8a8.png)
 
-Figure. Installation de Sysmon réussie — service sysmon64 actif
+*Figure. Installation de Sysmon réussie — service sysmon64 actif*
 
 ![Vérification Sysmon dans Splunk](images/image-4c9b460ba1e900b8.png)
 
-Figure. Vérification dans Splunk — sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational", 2805 événements
+*Figure. Vérification dans Splunk — sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational", 2805 événements*
 
 ### Problèmes rencontrés et résolus
 
@@ -170,7 +170,7 @@ sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational" | stats count by E
 
 ![Serveur HTA Metasploit démarré](images/image-3dd66ba1d1b9006b.png)
 
-Figure. Serveur exploit/windows/misc/hta\_server démarré, URL générée http://192.168.1.33:8080/...
+*Figure. Serveur exploit/windows/misc/hta\_server démarré, URL générée http://192.168.1.33:8080/...*
 
 **Déroulement côté victime** :
 
@@ -181,11 +181,11 @@ Figure. Serveur exploit/windows/misc/hta\_server démarré, URL générée http:
 
 ![Page ClickFix avec la fenêtre Exécuter montrant la commande piégée](images/image-2dfb74d7de471297.png)
 
-Figure. Page ClickFix côté victime, avec la commande mshta.exe collée dans la fenêtre Exécuter (en bas à gauche)
+*Figure. Page ClickFix côté victime, avec la commande mshta.exe collée dans la fenêtre Exécuter (en bas à gauche)*
 
 ![Session Meterpreter ouverte](images/image-765a067b7e8fa6de.png)
 
-Figure. Session Meterpreter ouverte (WINDOWS\\windows, getuid)
+*Figure. Session Meterpreter ouverte (WINDOWS\\windows, getuid)*
 
 **Résultat** : accès initial obtenu (`WINDOWS\windows`). Aucune persistance installée, Defender redevenant actif au redémarrage de la VM, ce qui l’aurait rendue inutile.
 
@@ -201,7 +201,7 @@ Correspond à la technique **T1562.001 (Impair Defenses)** : en environnement r�
 
 ![Trace de la désactivation de Defender dans Splunk](images/image-9e382f1733eef298.png)
 
-Figure. Désactivation de Defender et trace EventCode=15 SNOOZED dans Splunk
+*Figure. Désactivation de Defender et trace EventCode=15 SNOOZED dans Splunk*
 
 ## 7. Détections
 
@@ -225,7 +225,7 @@ Séquence observée :
 
 ![Kill chain complète dans Splunk](images/image-3be5c3331bb8fc56.png)
 
-Figure. Kill chain complète (14 événements) : explorer.exe → mshta.exe → powershell.exe → connexion réseau
+*Figure. Kill chain complète (14 événements) : explorer.exe → mshta.exe → powershell.exe → connexion réseau*
 
 ### Analyse du payload
 
@@ -233,7 +233,7 @@ Le script PowerShell encodé a été décodé avec CyberChef (From Base64 + Deco
 
 ![Payload PowerShell décodé via CyberChef](images/image-9c6a7c66f7821b84.png)
 
-Figure. Décodage du payload PowerShell via CyberChef (chargeur Meterpreter réflectif)
+*Figure. Décodage du payload PowerShell via CyberChef (chargeur Meterpreter réflectif)*
 
 ### Alerte Splunk
 
@@ -245,11 +245,11 @@ sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image=
 
 ![Configuration de l'alerte Splunk en mode Real-time](images/image-4cdf88e3cb3430a6.png)
 
-Figure. Configuration de l'alerte en mode Real-time (sévérité Critical, Add to Triggered Alerts)
+*Figure. Configuration de l'alerte en mode Real-time (sévérité Critical, Add to Triggered Alerts)*
 
 ![Alerte activée dans la liste Splunk](images/image-6c09e1cbcd4c305a.png)
 
-Figure. Alerte “Suspicious mshta.exe execution from Explorer” activée (Status: Enabled)
+*Figure. Alerte “Suspicious mshta.exe execution from Explorer” activée (Status: Enabled)*
 
 ### Mapping MITRE ATT&CK
 
