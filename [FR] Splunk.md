@@ -1,4 +1,4 @@
-# SOC Lab — Documentation du projet
+# SOC Lab (Splunk) — Documentation du projet
 
 *Labo de sécurité personnel monté en local avec VirtualBox, dans le cadre d’une reconversion vers la cybersécurité (orientation SOC junior / pentest).*
 
